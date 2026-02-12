@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramadan Countdown</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            color: #333;
+            padding: 50px;
+            background-image: url('https://example.com/islamic-pattern.png');
+            background-size: cover;
+        }
+        h1 {
+            font-size: 3em;
+            color: #6b8e23;
+            margin-bottom: 20px;
+            animation: fadeIn 2s;
+        }
+        .countdown {
+            font-size: 2em;
+            margin: 20px 0;
+            color: #ff6347;
+            animation: bounce 2s infinite;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-30px);
+            }
+            60% {
+                transform: translateY(-15px);
+            }
+        }
+        .wishes {
+            margin-top: 30px;
+            font-size: 1.5em;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to Ramadan Countdown!</h1>
+    <div class="countdown" id="countdown"></div>
+    <div class="wishes">
+        <h2>Your Personalized Wishes:</h2>
+        <textarea id="wishInput" placeholder="Enter your wishes here..."></textarea>
+        <button onclick="addWish()">Add Wish</button>
+        <ul id="wishList"></ul>
+    </div>
+    <script>
+        const targetDate = new Date('2026-03-10T00:00:00Z');
+        const countdownElement = document.getElementById('countdown');
+
+        function updateCountdown() {
+            const now = new Date();
+            const difference = targetDate - now;
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            countdownElement.innerHTML = `Time until Ramadan: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+        }
+
+        function addWish() {
+            const wishInput = document.getElementById('wishInput');
+            const wishList = document.getElementById('wishList');
+            const newWish = document.createElement('li');
+            newWish.textContent = wishInput.value;
+            wishList.appendChild(newWish);
+            wishInput.value = '';
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
